@@ -1,0 +1,21 @@
+{
+  "name": "hermes-wallet-skill",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Local disposable wallet helpers for Hermes x402 and guarded EVM experiments.",
+  "type": "commonjs",
+  "scripts": {
+    "check": "node scripts/wallet-env.js check",
+    "x402:dry-run": "node scripts/x402-pay.js --chain base --amount-usdc 1 --target dry-run"
+  },
+  "dependencies": {
+    "@x402/core": "^2.12.0",
+    "@x402/evm": "^2.12.0",
+    "@x402/fetch": "^2.12.0",
+    "ethers": "^6.16.0",
+    "viem": "^2.49.3"
+  },
+  "overrides": {
+    "ws": "^8.20.1"
+  }
+}
