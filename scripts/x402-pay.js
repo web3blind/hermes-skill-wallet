@@ -1,5 +1,12 @@
 #!/usr/bin/env node
 const { loadWalletEnv, safeSummary, assertChainAllowed, assertAmountWithinLimit } = require('./wallet-env');
+const {
+  loadServiceRecipe,
+  selectEndpoint,
+  endpointSummary,
+  walletChainAlias,
+  endpointAmountUsdc,
+} = require('./catalog');
 
 function parseArgs(argv) {
   const args = {};
@@ -18,9 +25,7 @@ function parseArgs(argv) {
   return args;
 }
 
-function main() {
-  const args = parseArgs(process.argv);
-  const env = loadWalletEnv();
+function legacyDryRun(args, env) {
   const chain = args.chain || env.WALLET_DEFAULT_CHAIN;
   const amountUsdc = args['amount-usdc'];
   const target = args.target;
@@ -32,7 +37,7 @@ function main() {
     throw Object.assign(new Error('Missing --target <url-or-resource>'), { code: 'X402_TARGET' });
   }
 
-  console.log(JSON.stringify({
+  return {
     ok: true,
     ready: true,
     dryRunOnly: true,
@@ -41,7 +46,37 @@ function main() {
     amountUsdc: Number(amountUsdc),
     target,
     wallet: safeSummary(env),
-  }, null, 2));
+  };
+}
+
+function serviceDryRun(args, env) {
+  const { recipe, filePath } = loadServiceRecipe(args.service);
+  const endpoint = selectEndpoint(recipe, args.endpoint);
+  const chain = args.chain || walletChainAlias(endpoint);
+  const amountUsdc = endpointAmountUsdc(endpoint);
+
+  assertChainAllowed(env, chain);
+  assertAmountWithinLimit(env, amountUsdc);
+
+  return {
+    ok: true,
+    ready: true,
+    dryRunOnly: true,
+    catalogRecipe: filePath,
+    note: 'Catalog service guard checks passed. For real payment, probe the live x402 requirement and fail closed on network/asset/amount/payTo mismatch before signing.',
+    chain,
+    amountUsdc,
+    target: endpoint.url,
+    service: endpointSummary(recipe, endpoint),
+    wallet: safeSummary(env),
+  };
+}
+
+function main() {
+  const args = parseArgs(process.argv);
+  const env = loadWalletEnv();
+  const result = args.service ? serviceDryRun(args, env) : legacyDryRun(args, env);
+  console.log(JSON.stringify(result, null, 2));
 }
 
 try {

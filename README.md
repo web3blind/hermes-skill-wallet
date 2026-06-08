@@ -23,8 +23,22 @@ node scripts/wallet-env.js check
 
 Use only disposable wallets with low limits. `run-with-wallet-env.js -- <command>` gives the child command access to wallet secrets, so run only reviewed commands.
 
+## Agent-ready x402 service catalog
+
+Curated x402 service recipes live in `catalog/services/*.json`. They are for agent workflows that need known endpoint/payment metadata without hardcoding it inside every skill.
+
+This is not a mirror of the official x402 Bazaar. Add only services that are useful as tested agent recipes.
+
+```bash
+npm run catalog:validate
+node scripts/x402-pay.js --service image-generation --endpoint generate-gpt-image-2 --dry-run
+```
+
+Before any real payment, the caller must still probe the live x402 response and fail closed if network, asset, amount, or payTo differs from the recipe.
+
 ## Verification before publishing
 
+- Run `npm run catalog:validate`.
 - Run a static skill security scan.
 - Run a secret/private-marker scan.
 - Run syntax checks for scripts, if any.

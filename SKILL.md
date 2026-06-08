@@ -38,10 +38,11 @@ node scripts/wallet-env.js check
 ## Procedure
 
 1. Verify local env and dependencies.
-2. Confirm the intended network, amount, destination, and whether this is dry-run or real payment.
-3. Run readiness checks first.
-4. For real payment, ask for explicit confirmation and keep output redacted.
-5. Report only non-secret metadata: network, action, success/failure, and transaction/payment reference if safe.
+2. For known x402 services, load the recipe from `catalog/services/*.json` instead of hardcoding endpoint/payment metadata in a consuming skill.
+3. Confirm the intended network, amount, destination, and whether this is dry-run or real payment.
+4. Run readiness checks and a live 402 probe first.
+5. For real payment, ask for explicit confirmation and keep output redacted.
+6. Report only non-secret metadata: network, action, success/failure, and transaction/payment reference if safe.
 
 ## Pitfalls
 

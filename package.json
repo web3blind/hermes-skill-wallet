@@ -6,7 +6,9 @@
   "type": "commonjs",
   "scripts": {
     "check": "node scripts/wallet-env.js check",
-    "x402:dry-run": "node scripts/x402-pay.js --chain base --amount-usdc 1 --target dry-run"
+    "catalog:validate": "node scripts/validate-catalog.js",
+    "x402:dry-run": "node scripts/x402-pay.js --chain base --amount-usdc 1 --target dry-run",
+    "x402:service:dry-run": "node scripts/x402-pay.js --service image-generation --endpoint generate-gpt-image-2 --dry-run"
   },
   "dependencies": {
     "@x402/core": "^2.12.0",

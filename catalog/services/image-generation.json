@@ -1,0 +1,62 @@
+{
+  "id": "image-generation",
+  "name": "deGenAi GPT Image 2",
+  "description": "Generate images through a GPT Image 2 x402 endpoint used by the Hermes image-generation skill.",
+  "category": "image-generation",
+  "homepage": "https://aibasegen.vercel.app",
+  "endpoints": [
+    {
+      "id": "generate-gpt-image-2",
+      "method": "POST",
+      "url": "https://aibasegen.vercel.app/api/x402/generate-gpt-image-2",
+      "network": {
+        "namespace": "eip155",
+        "chainId": 8453,
+        "name": "Base"
+      },
+      "payment": {
+        "scheme": "exact",
+        "asset": {
+          "symbol": "USDC",
+          "address": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913",
+          "decimals": 6
+        },
+        "expectedAmount": "0.015",
+        "expectedPayTo": "0xB4d61BC3a32425d6bB204c3ad4030DFa4c7b2F46"
+      },
+      "request": {
+        "contentType": "application/json",
+        "requiredFields": [
+          "prompt"
+        ],
+        "optionalFields": [
+          "aspectRatio",
+          "resolution",
+          "images"
+        ],
+        "example": {
+          "prompt": "a small robot painting a watercolor landscape",
+          "aspectRatio": "Auto",
+          "resolution": "1K"
+        }
+      },
+      "response": {
+        "mode": "immediate",
+        "imageField": "imageData"
+      },
+      "safety": {
+        "probeBeforePayment": true,
+        "failClosedOnMismatch": [
+          "network",
+          "asset",
+          "amount",
+          "payTo"
+        ],
+        "maxRecommendedSpend": "0.015",
+        "notes": [
+          "The caller must probe the live 402 response and fail closed if endpoint, network, asset, amount, or payTo differs from this recipe."
+        ]
+      }
+    }
+  ]
+}

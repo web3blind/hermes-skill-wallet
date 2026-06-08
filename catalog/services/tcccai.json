@@ -1,0 +1,63 @@
+{
+  "id": "tcccai",
+  "name": "TCCC AI paid audit",
+  "description": "Create a paid TCCC AI Web3 audit task through x402.",
+  "category": "web3-audit",
+  "homepage": "https://tcccai.xyz",
+  "endpoints": [
+    {
+      "id": "create-audit",
+      "method": "POST",
+      "url": "https://tcccai.xyz/api/x402/create-audit",
+      "network": {
+        "namespace": "eip155",
+        "chainId": 8453,
+        "name": "Base"
+      },
+      "payment": {
+        "scheme": "exact",
+        "asset": {
+          "symbol": "USDC",
+          "address": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913",
+          "decimals": 6
+        },
+        "expectedAmount": "5",
+        "expectedPayTo": "probe-required"
+      },
+      "request": {
+        "contentType": "application/json",
+        "requiredFields": [
+          "url"
+        ],
+        "optionalFields": [
+          "language"
+        ],
+        "example": {
+          "url": "https://target.example",
+          "language": "ru"
+        }
+      },
+      "response": {
+        "mode": "async",
+        "taskField": "task.id",
+        "statusUrlField": "task.status_url",
+        "resultUrlField": "task.result_url",
+        "reportUrlField": "task.report_url"
+      },
+      "safety": {
+        "probeBeforePayment": true,
+        "failClosedOnMismatch": [
+          "network",
+          "asset",
+          "amount",
+          "payTo"
+        ],
+        "maxRecommendedSpend": "5",
+        "notes": [
+          "expectedPayTo is intentionally probe-required until the live 402 offer is confirmed before each payment.",
+          "Poll the returned task status URL until completed; do not make a second payment while a task is still processing."
+        ]
+      }
+    }
+  ]
+}

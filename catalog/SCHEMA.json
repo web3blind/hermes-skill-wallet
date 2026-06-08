@@ -1,0 +1,226 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/web3blind/hermes-skill-wallet/catalog/SCHEMA.json",
+  "title": "Agent-ready x402 service recipe",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "id",
+    "name",
+    "description",
+    "category",
+    "homepage",
+    "endpoints"
+  ],
+  "properties": {
+    "id": {
+      "type": "string",
+      "pattern": "^[a-z0-9][a-z0-9-]{1,63}$"
+    },
+    "name": {
+      "type": "string",
+      "minLength": 1
+    },
+    "description": {
+      "type": "string",
+      "minLength": 1
+    },
+    "category": {
+      "type": "string",
+      "minLength": 1
+    },
+    "homepage": {
+      "type": "string",
+      "format": "uri"
+    },
+    "endpoints": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "id",
+          "method",
+          "url",
+          "network",
+          "payment",
+          "request",
+          "response",
+          "safety"
+        ],
+        "properties": {
+          "id": {
+            "type": "string",
+            "pattern": "^[a-z0-9][a-z0-9-]{1,63}$"
+          },
+          "method": {
+            "type": "string",
+            "enum": [
+              "GET",
+              "POST",
+              "PUT",
+              "PATCH",
+              "DELETE"
+            ]
+          },
+          "url": {
+            "type": "string",
+            "format": "uri"
+          },
+          "network": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "namespace",
+              "chainId",
+              "name"
+            ],
+            "properties": {
+              "namespace": {
+                "type": "string"
+              },
+              "chainId": {
+                "type": "integer",
+                "minimum": 1
+              },
+              "name": {
+                "type": "string"
+              }
+            }
+          },
+          "payment": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "scheme",
+              "asset",
+              "expectedAmount",
+              "expectedPayTo"
+            ],
+            "properties": {
+              "scheme": {
+                "type": "string"
+              },
+              "asset": {
+                "type": "object",
+                "additionalProperties": false,
+                "required": [
+                  "symbol",
+                  "address",
+                  "decimals"
+                ],
+                "properties": {
+                  "symbol": {
+                    "type": "string"
+                  },
+                  "address": {
+                    "type": "string"
+                  },
+                  "decimals": {
+                    "type": "integer",
+                    "minimum": 0
+                  }
+                }
+              },
+              "expectedAmount": {
+                "type": "string"
+              },
+              "expectedPayTo": {
+                "type": "string"
+              }
+            }
+          },
+          "request": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "contentType",
+              "requiredFields"
+            ],
+            "properties": {
+              "contentType": {
+                "type": "string"
+              },
+              "requiredFields": {
+                "type": "array",
+                "items": {
+                  "type": "string"
+                }
+              },
+              "optionalFields": {
+                "type": "array",
+                "items": {
+                  "type": "string"
+                }
+              },
+              "example": {
+                "type": "object"
+              }
+            }
+          },
+          "response": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "mode"
+            ],
+            "properties": {
+              "mode": {
+                "type": "string",
+                "enum": [
+                  "immediate",
+                  "async"
+                ]
+              },
+              "imageField": {
+                "type": "string"
+              },
+              "taskField": {
+                "type": "string"
+              },
+              "statusUrlField": {
+                "type": "string"
+              },
+              "resultUrlField": {
+                "type": "string"
+              },
+              "reportUrlField": {
+                "type": "string"
+              }
+            }
+          },
+          "safety": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "probeBeforePayment",
+              "failClosedOnMismatch",
+              "maxRecommendedSpend"
+            ],
+            "properties": {
+              "probeBeforePayment": {
+                "type": "boolean"
+              },
+              "failClosedOnMismatch": {
+                "type": "array",
+                "items": {
+                  "type": "string"
+                }
+              },
+              "maxRecommendedSpend": {
+                "type": "string"
+              },
+              "notes": {
+                "type": "array",
+                "items": {
+                  "type": "string"
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+}
