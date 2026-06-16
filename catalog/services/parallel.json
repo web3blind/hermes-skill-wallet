@@ -1,0 +1,212 @@
+{
+  "id": "parallel",
+  "name": "Parallel MPP",
+  "description": "Parallel web search, extraction, and multi-hop deep research through the MPP paid endpoint.",
+  "category": "search-research",
+  "homepage": "https://parallelmpp.dev",
+  "endpoints": [
+    {
+      "id": "search",
+      "method": "POST",
+      "url": "https://parallelmpp.dev/api/search",
+      "network": {
+        "namespace": "eip155",
+        "chainId": 4217,
+        "name": "Tempo"
+      },
+      "payment": {
+        "scheme": "mpp-tempo",
+        "asset": {
+          "symbol": "USDC.e",
+          "address": "0x20C000000000000000000000b9537d11c60E8b50",
+          "decimals": 6
+        },
+        "expectedAmount": "0.01",
+        "expectedPayTo": "probe-required"
+      },
+      "request": {
+        "contentType": "application/json",
+        "requiredFields": [
+          "query"
+        ],
+        "optionalFields": [
+          "mode"
+        ],
+        "example": {
+          "query": "AI payments 2026",
+          "mode": "one-shot"
+        }
+      },
+      "response": {
+        "mode": "immediate"
+      },
+      "safety": {
+        "probeBeforePayment": true,
+        "failClosedOnMismatch": [
+          "network",
+          "asset",
+          "amount",
+          "payTo"
+        ],
+        "maxRecommendedSpend": "0.05",
+        "notes": [
+          "Search is a read-only paid call; probe live MPP challenge before payment.",
+          "This recipe contains no API keys or secrets."
+        ]
+      }
+    },
+    {
+      "id": "extract",
+      "method": "POST",
+      "url": "https://parallelmpp.dev/api/extract",
+      "network": {
+        "namespace": "eip155",
+        "chainId": 4217,
+        "name": "Tempo"
+      },
+      "payment": {
+        "scheme": "mpp-tempo",
+        "asset": {
+          "symbol": "USDC.e",
+          "address": "0x20C000000000000000000000b9537d11c60E8b50",
+          "decimals": 6
+        },
+        "expectedAmount": "dynamic",
+        "expectedPayTo": "probe-required"
+      },
+      "request": {
+        "contentType": "application/json",
+        "requiredFields": [
+          "urls"
+        ],
+        "optionalFields": [
+          "objective"
+        ],
+        "example": {
+          "urls": [
+            "https://example.com"
+          ],
+          "objective": "Extract the main article text"
+        }
+      },
+      "response": {
+        "mode": "immediate"
+      },
+      "safety": {
+        "probeBeforePayment": true,
+        "failClosedOnMismatch": [
+          "network",
+          "asset",
+          "maxAmount"
+        ],
+        "maxRecommendedSpend": "0.05",
+        "notes": [
+          "Documented price is about $0.01 per URL; automatic use must stay under maxRecommendedSpend.",
+          "This recipe contains no API keys or secrets."
+        ]
+      }
+    },
+    {
+      "id": "task-pro",
+      "method": "POST",
+      "url": "https://parallelmpp.dev/api/task",
+      "network": {
+        "namespace": "eip155",
+        "chainId": 4217,
+        "name": "Tempo"
+      },
+      "payment": {
+        "scheme": "mpp-tempo",
+        "asset": {
+          "symbol": "USDC.e",
+          "address": "0x20C000000000000000000000b9537d11c60E8b50",
+          "decimals": 6
+        },
+        "expectedAmount": "0.10",
+        "expectedPayTo": "probe-required"
+      },
+      "request": {
+        "contentType": "application/json",
+        "requiredFields": [
+          "input",
+          "processor"
+        ],
+        "optionalFields": [],
+        "example": {
+          "input": "Brief market overview for AI payments",
+          "processor": "pro"
+        }
+      },
+      "response": {
+        "mode": "async",
+        "taskField": "run_id",
+        "statusUrlField": "/api/task/:runId"
+      },
+      "safety": {
+        "probeBeforePayment": true,
+        "failClosedOnMismatch": [
+          "network",
+          "asset",
+          "amount",
+          "payTo"
+        ],
+        "maxRecommendedSpend": "0.10",
+        "notes": [
+          "Used by /deep as the MPP fallback for processor=pro.",
+          "This recipe contains no API keys or secrets."
+        ]
+      }
+    },
+    {
+      "id": "task-ultra",
+      "method": "POST",
+      "url": "https://parallelmpp.dev/api/task",
+      "network": {
+        "namespace": "eip155",
+        "chainId": 4217,
+        "name": "Tempo"
+      },
+      "payment": {
+        "scheme": "mpp-tempo",
+        "asset": {
+          "symbol": "USDC.e",
+          "address": "0x20C000000000000000000000b9537d11c60E8b50",
+          "decimals": 6
+        },
+        "expectedAmount": "0.30",
+        "expectedPayTo": "probe-required"
+      },
+      "request": {
+        "contentType": "application/json",
+        "requiredFields": [
+          "input",
+          "processor"
+        ],
+        "optionalFields": [],
+        "example": {
+          "input": "Detailed market overview for AI payments",
+          "processor": "ultra"
+        }
+      },
+      "response": {
+        "mode": "async",
+        "taskField": "run_id",
+        "statusUrlField": "/api/task/:runId"
+      },
+      "safety": {
+        "probeBeforePayment": true,
+        "failClosedOnMismatch": [
+          "network",
+          "asset",
+          "amount",
+          "payTo"
+        ],
+        "maxRecommendedSpend": "0.30",
+        "notes": [
+          "Used by /deep as the MPP fallback for processor=ultra.",
+          "This recipe contains no API keys or secrets."
+        ]
+      }
+    }
+  ]
+}

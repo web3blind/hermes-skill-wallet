@@ -43,15 +43,22 @@ function expectedNetworkId(endpoint) {
 
 function walletChainAlias(endpoint) {
   if (endpoint.network.namespace === 'eip155' && endpoint.network.chainId === 8453) return 'base';
+  if (endpoint.network.namespace === 'eip155' && endpoint.network.chainId === 4217) return 'tempo';
   return expectedNetworkId(endpoint);
+}
+
+function isMppEndpoint(endpoint) {
+  return String(endpoint.payment?.scheme || '').startsWith('mpp');
 }
 
 function endpointAmountUsdc(endpoint) {
   const amount = Number(endpoint.payment.expectedAmount);
-  if (!Number.isFinite(amount) || amount <= 0) {
-    throw Object.assign(new Error(`Endpoint has non-fixed expectedAmount: ${endpoint.payment.expectedAmount}`), { code: 'CATALOG_AMOUNT' });
-  }
-  return amount;
+  if (Number.isFinite(amount) && amount > 0) return amount;
+
+  const maxRecommended = Number(endpoint.safety?.maxRecommendedSpend);
+  if (Number.isFinite(maxRecommended) && maxRecommended > 0) return maxRecommended;
+
+  throw Object.assign(new Error(`Endpoint has non-fixed expectedAmount and no numeric safety.maxRecommendedSpend: ${endpoint.payment.expectedAmount}`), { code: 'CATALOG_AMOUNT' });
 }
 
 function endpointSummary(recipe, endpoint) {
@@ -128,6 +135,7 @@ module.exports = {
   endpointSummary,
   expectedNetworkId,
   walletChainAlias,
+  isMppEndpoint,
   endpointAmountUsdc,
   validateServiceRecipe,
 };

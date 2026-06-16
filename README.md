@@ -32,9 +32,15 @@ This is not a mirror of the official x402 Bazaar. Add only services that are use
 ```bash
 npm run catalog:validate
 node scripts/x402-pay.js --service image-generation --endpoint generate-gpt-image-2 --dry-run
+node scripts/x402-pay.js --service perplexity --endpoint sonar-chat --dry-run
+node scripts/x402-pay.js --service parallel --endpoint task-pro --dry-run
 ```
 
-Before any real payment, the caller must still probe the live x402 response and fail closed if network, asset, amount, or payTo differs from the recipe.
+The catalog can include MPP recipes that settle on Tempo (`eip155:4217`), for example Parallel and Perplexity. Before any real payment, the caller must still probe the live x402/MPP response and fail closed if network, asset, amount/max spend, or payTo differs from the recipe.
+
+## Tempo funding helper
+
+`scripts/tempo-bridge.js` quotes Base USDC to Tempo USDC.e funding through Across or Relay. It is dry-run/quote-only unless executed with an explicit confirmation flag after the live quote has been approved.
 
 ## Verification before publishing
 

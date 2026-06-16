@@ -38,11 +38,29 @@ node scripts/wallet-env.js check
 ## Procedure
 
 1. Verify local env and dependencies.
-2. For known x402 services, load the recipe from `catalog/services/*.json` instead of hardcoding endpoint/payment metadata in a consuming skill.
+2. For known x402/MPP services, load the recipe from `catalog/services/*.json` instead of hardcoding endpoint/payment metadata in a consuming skill.
 3. Confirm the intended network, amount, destination, and whether this is dry-run or real payment.
-4. Run readiness checks and a live 402 probe first.
+4. Run readiness checks and a live 402/MPP probe first.
 5. For real payment, ask for explicit confirmation and keep output redacted.
 6. Report only non-secret metadata: network, action, success/failure, and transaction/payment reference if safe.
+
+## MPP / Tempo service recipes
+
+This skill can store MPP endpoint recipes such as Parallel and Perplexity. These recipes are public metadata only: endpoint URL, network/token metadata, expected or maximum spend, and capability notes. They must not contain API keys, wallet keys, cookies, payment headers, or account-specific secrets.
+
+Use dry-run guards before wiring a consumer skill to a recipe:
+
+```bash
+npm run catalog:validate
+node scripts/x402-pay.js --service perplexity --endpoint sonar-chat --dry-run
+node scripts/x402-pay.js --service parallel --endpoint task-pro --dry-run
+```
+
+MPP endpoints may settle on Tempo (`eip155:4217`). For MPP real calls, use a reviewed command that maps the wallet key into the child process only, for example via `scripts/run-with-wallet-env.js`, and prefer a low read-only automatic spend cap.
+
+## Tempo bridge helper
+
+`scripts/tempo-bridge.js` quotes Base USDC to Tempo USDC.e funding through Across or Relay. It is guarded by wallet limits, validates source/destination token and chain metadata, and refuses execution unless called with an explicit confirmation flag after the live quote is approved.
 
 ## Pitfalls
 

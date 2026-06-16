@@ -6,6 +6,7 @@ const {
   endpointSummary,
   walletChainAlias,
   endpointAmountUsdc,
+  isMppEndpoint,
 } = require('./catalog');
 
 function parseArgs(argv) {
@@ -55,7 +56,9 @@ function serviceDryRun(args, env) {
   const chain = args.chain || walletChainAlias(endpoint);
   const amountUsdc = endpointAmountUsdc(endpoint);
 
-  assertChainAllowed(env, chain);
+  if (!isMppEndpoint(endpoint)) {
+    assertChainAllowed(env, chain);
+  }
   assertAmountWithinLimit(env, amountUsdc);
 
   return {
@@ -63,7 +66,9 @@ function serviceDryRun(args, env) {
     ready: true,
     dryRunOnly: true,
     catalogRecipe: filePath,
-    note: 'Catalog service guard checks passed. For real payment, probe the live x402 requirement and fail closed on network/asset/amount/payTo mismatch before signing.',
+    note: isMppEndpoint(endpoint)
+      ? 'Catalog MPP service guard checks passed. For real payment, use mppx to probe the live MPP challenge and fail closed on network/asset/amount/payTo or maxAmount mismatch before signing.'
+      : 'Catalog service guard checks passed. For real payment, probe the live x402 requirement and fail closed on network/asset/amount/payTo mismatch before signing.',
     chain,
     amountUsdc,
     target: endpoint.url,

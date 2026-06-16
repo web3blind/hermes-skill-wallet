@@ -1,0 +1,116 @@
+{
+  "id": "perplexity",
+  "name": "Perplexity MPP",
+  "description": "Perplexity Sonar chat, web search, and embeddings through the MPP paid endpoint.",
+  "category": "search-research",
+  "homepage": "https://perplexity.mpp.paywithlocus.com",
+  "endpoints": [
+    {
+      "id": "sonar-chat",
+      "method": "POST",
+      "url": "https://perplexity.mpp.paywithlocus.com/perplexity/chat",
+      "network": {
+        "namespace": "eip155",
+        "chainId": 4217,
+        "name": "Tempo"
+      },
+      "payment": {
+        "scheme": "mpp-tempo",
+        "asset": {
+          "symbol": "USDC.e",
+          "address": "0x20C000000000000000000000b9537d11c60E8b50",
+          "decimals": 6
+        },
+        "expectedAmount": "dynamic",
+        "expectedPayTo": "probe-required"
+      },
+      "request": {
+        "contentType": "application/json",
+        "requiredFields": [
+          "model",
+          "messages"
+        ],
+        "optionalFields": [
+          "temperature",
+          "search_sources"
+        ],
+        "example": {
+          "model": "sonar",
+          "messages": [
+            {
+              "role": "user",
+              "content": "What changed in AI payments this week?"
+            }
+          ],
+          "temperature": 0.2,
+          "search_sources": [
+            "social",
+            "web"
+          ]
+        }
+      },
+      "response": {
+        "mode": "immediate"
+      },
+      "safety": {
+        "probeBeforePayment": true,
+        "failClosedOnMismatch": [
+          "network",
+          "asset",
+          "maxAmount"
+        ],
+        "maxRecommendedSpend": "0.05",
+        "notes": [
+          "Dynamic MPP price is model-dependent; mppx must probe the live challenge before payment and fail closed if the requested amount exceeds maxRecommendedSpend.",
+          "This recipe contains no API keys or secrets."
+        ]
+      }
+    },
+    {
+      "id": "web-search",
+      "method": "POST",
+      "url": "https://perplexity.mpp.paywithlocus.com/perplexity/search",
+      "network": {
+        "namespace": "eip155",
+        "chainId": 4217,
+        "name": "Tempo"
+      },
+      "payment": {
+        "scheme": "mpp-tempo",
+        "asset": {
+          "symbol": "USDC.e",
+          "address": "0x20C000000000000000000000b9537d11c60E8b50",
+          "decimals": 6
+        },
+        "expectedAmount": "dynamic",
+        "expectedPayTo": "probe-required"
+      },
+      "request": {
+        "contentType": "application/json",
+        "requiredFields": [
+          "query"
+        ],
+        "optionalFields": [],
+        "example": {
+          "query": "AI payment rails MPP Tempo"
+        }
+      },
+      "response": {
+        "mode": "immediate"
+      },
+      "safety": {
+        "probeBeforePayment": true,
+        "failClosedOnMismatch": [
+          "network",
+          "asset",
+          "maxAmount"
+        ],
+        "maxRecommendedSpend": "0.02",
+        "notes": [
+          "Registry amount hint is about $0.006; keep automatic use under maxRecommendedSpend.",
+          "This recipe contains no API keys or secrets."
+        ]
+      }
+    }
+  ]
+}
